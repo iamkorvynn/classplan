@@ -32,7 +32,12 @@ abstract final class ReminderScheduler {
   /// Stable positive notification id derived from a session's database id.
   static int notificationIdFor(ClassSession session) {
     final id = session.id ?? session.hashCode;
-    return (id.abs() % 2000000000) + 1;
+    return notificationIdForValue(id);
+  }
+
+  /// Stable positive notification id derived from a raw integer key.
+  static int notificationIdForValue(int rawId) {
+    return (rawId.abs() % 2000000000) + 1;
   }
 
   /// Builds the user-visible notification title.
