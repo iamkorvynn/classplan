@@ -95,7 +95,7 @@ class _ColorDot extends StatelessWidget {
         onTap: onTap,
         child: AnimatedContainer(
           duration: reduced ? Duration.zero : MotionConfig.fast,
-          curve: Curves.easeOutBack,
+          curve: Curves.easeOutCubic,
           width: size,
           height: size,
           decoration: BoxDecoration(
