@@ -137,7 +137,7 @@ class LocalNotificationService implements NotificationService {
   Future<void> cancelForSession(int sessionId) async {
     if (kIsWeb || !_initialized) return;
     try {
-      await _plugin.cancel(sessionId);
+      await _plugin.cancel(ReminderScheduler.notificationIdForValue(sessionId));
     } catch (_) {}
   }
 
