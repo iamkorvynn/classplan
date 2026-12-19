@@ -122,7 +122,6 @@ class _EmptyStateViewState extends State<EmptyStateView>
               if (widget.actionLabel != null && widget.onAction != null) ...[
                 const SizedBox(height: AppSpacing.lg),
                 PressableScale(
-                  onTap: widget.onAction,
                   child: FilledButton.icon(
                     onPressed: widget.onAction,
                     icon: widget.actionIcon != null
