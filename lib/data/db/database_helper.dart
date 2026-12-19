@@ -8,8 +8,9 @@ import 'database_schema.dart';
 /// Never inserts seed, demo, or sample rows.
 class DatabaseHelper {
   DatabaseHelper({DatabaseFactory? factory, String? overridePath})
-    : _factory = factory,
-      _overridePath = overridePath;
+    : this._(factory, overridePath);
+
+  DatabaseHelper._(this._factory, this._overridePath);
 
   final DatabaseFactory? _factory;
   final String? _overridePath;
