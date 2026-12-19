@@ -359,13 +359,12 @@ class _ClassFormSheetState extends State<ClassFormSheet> {
                   onSelected: (index) => setState(() => _colorIndex = index),
                 ),
                 const SizedBox(height: AppSpacing.md),
-                Container(
-                  decoration: BoxDecoration(
-                    color: theme.brightness == Brightness.dark
-                        ? const Color(0xFF1E2330)
-                        : const Color(0xFFEEF1F7),
-                    borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-                  ),
+                Material(
+                  color: theme.brightness == Brightness.dark
+                      ? const Color(0xFF1E2330)
+                      : const Color(0xFFEEF1F7),
+                  borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                  clipBehavior: Clip.antiAlias,
                   child: SwitchListTile(
                     value: _reminderEnabled,
                     onChanged: (val) => setState(() => _reminderEnabled = val),
