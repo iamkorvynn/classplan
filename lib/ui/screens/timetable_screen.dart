@@ -50,7 +50,6 @@ class _TimetableScreenState extends State<TimetableScreen> {
   Widget build(BuildContext context) {
     final controller = AppScope.of(context);
     final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
     final reduced = MotionConfig.reduceMotion(context);
 
     if (controller.isLoading) {
@@ -223,7 +222,6 @@ class _TimetableScreenState extends State<TimetableScreen> {
                   ),
           ),
         ),
-        if (scheme.primary == Colors.transparent) const SizedBox.shrink(),
       ],
     );
   }
