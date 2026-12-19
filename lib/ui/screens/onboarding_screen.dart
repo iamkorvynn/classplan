@@ -169,7 +169,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   ),
                   const Spacer(),
                   PressableScale(
-                    onTap: _nextOrFinish,
                     child: FilledButton.icon(
                       style: FilledButton.styleFrom(
                         backgroundColor: activeAccent,
