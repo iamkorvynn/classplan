@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/constants/day_of_week.dart';
 import '../../core/icons/phosphor_icons.dart';
 import '../../core/motion/empty_state_view.dart';
+import '../../core/motion/motion_config.dart';
 import '../../core/motion/skeleton_shimmer.dart';
 import '../../core/motion/stagger_reveal.dart';
 import '../../core/theme/app_spacing.dart';
@@ -17,9 +20,36 @@ import '../widgets/countdown_card.dart';
 import 'class_detail_sheet.dart';
 import 'class_form_sheet.dart';
 
-/// Today view showing greeting, next-class countdown ring, clashes, and timeline.
-class TodayScreen extends StatelessWidget {
+/// Today view showing greeting, live next-class countdown ring, clashes, and timeline.
+class TodayScreen extends StatefulWidget {
   const TodayScreen({super.key});
+
+  @override
+  State<TodayScreen> createState() => _TodayScreenState();
+}
+
+class _TodayScreenState extends State<TodayScreen> {
+  Timer? _ticker;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final allowTick = MotionConfig.allowAmbientLoops(context);
+    if (allowTick && _ticker == null) {
+      _ticker = Timer.periodic(const Duration(seconds: 30), (_) {
+        if (mounted) setState(() {});
+      });
+    } else if (!allowTick && _ticker != null) {
+      _ticker?.cancel();
+      _ticker = null;
+    }
+  }
+
+  @override
+  void dispose() {
+    _ticker?.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
