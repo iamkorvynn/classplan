@@ -49,4 +49,5 @@ app.*.map.json
 
 .tmp/
 ANTIGRAVITY_PROMPT.md
+RESUME_PROMPT.md
 run-agy.py
