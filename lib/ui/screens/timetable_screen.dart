@@ -769,76 +769,78 @@ class _DayTimelineView extends StatelessWidget {
       child: Material(
         color: colorOption.containerFor(brightness),
         borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+        clipBehavior: Clip.antiAlias,
         child: InkWell(
           borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
           onTap: () => onTapSession(session),
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-              border: Border(
-                left: BorderSide(color: colorOption.swatch, width: 4),
-                top: BorderSide(
-                  color: clash
-                      ? const Color(0xFFD97706)
-                      : colorOption.borderFor(brightness),
-                ),
-                right: BorderSide(
-                  color: clash
-                      ? const Color(0xFFD97706)
-                      : colorOption.borderFor(brightness),
-                ),
-                bottom: BorderSide(
-                  color: clash
-                      ? const Color(0xFFD97706)
-                      : colorOption.borderFor(brightness),
-                ),
+              border: Border.all(
+                color: clash
+                    ? const Color(0xFFD97706)
+                    : colorOption.borderFor(brightness),
+                width: clash ? 1.5 : 1,
               ),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            child: Row(
               children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        session.subject,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          color: colorOption.textFor(brightness),
-                        ),
-                      ),
+                Container(width: 4, color: colorOption.swatch),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 9,
+                      vertical: 5,
                     ),
-                    if (clash)
-                      const Icon(
-                        PhosphorIcons.warningFill,
-                        size: 14,
-                        color: Color(0xFFD97706),
-                      ),
-                  ],
-                ),
-                if (height >= 46)
-                  Text(
-                    [
-                      TimeUtils.formatRange(
-                        session.startMinutes,
-                        session.endMinutes,
-                        use24Hour: use24Hour,
-                      ),
-                      if (session.room.trim().isNotEmpty) session.room.trim(),
-                    ].join(' • '),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 11,
-                      color: colorOption
-                          .textFor(brightness)
-                          .withValues(alpha: 0.8),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                session.subject,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w700,
+                                  color: colorOption.textFor(brightness),
+                                ),
+                              ),
+                            ),
+                            if (clash)
+                              const Icon(
+                                PhosphorIcons.warningFill,
+                                size: 14,
+                                color: Color(0xFFD97706),
+                              ),
+                          ],
+                        ),
+                        if (height >= 46)
+                          Text(
+                            [
+                              TimeUtils.formatRange(
+                                session.startMinutes,
+                                session.endMinutes,
+                                use24Hour: use24Hour,
+                              ),
+                              if (session.room.trim().isNotEmpty)
+                                session.room.trim(),
+                            ].join(' • '),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 11,
+                              color: colorOption
+                                  .textFor(brightness)
+                                  .withValues(alpha: 0.8),
+                            ),
+                          ),
+                      ],
                     ),
                   ),
+                ),
               ],
             ),
           ),
